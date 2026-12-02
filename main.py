@@ -30,24 +30,24 @@ def closeConnection(_conn, _dbFile):
     print("++++++++++++++++++++++++++++++++++")
 
 
-def main():
-    database = r"tpch.sqlite"
+# def main():
+#     database = r"tpch.sqlite"
 
-    # create a database connection
-    conn = openConnection(database)
-    with conn:
-        dropTable(conn)
-        createTable(conn)
-        populateTable(conn)
+#     # create a database connection
+#     conn = openConnection(database)
+#     with conn:
+#         # dropTable(conn)
+#         # createTable(conn)
+#         # populateTable(conn)
 
-        Q1(conn)
-        Q2(conn)
-        Q3(conn)
-        Q4(conn)
-        Q5(conn)
+#         # Q1(conn)
+#         # Q2(conn)
+#         # Q3(conn)
+#         # Q4(conn)
+#         # Q5(conn)
 
-    closeConnection(conn, database)
+    # closeConnection(conn, database)
 
 
-if __name__ == '__main__':
-    main()
+# if __name__ == '__main__':
+    # main()

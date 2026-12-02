@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Event Organizer</title>
+    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div>
+        <h1>Club Event Organizer Data Management</h1>
+    </div>
+    <div>
+        <label for="argument-label">Select a database action:</label>
+            <select name="arguments" id="argument-select">
+            <option value="" disabled selected>-- Select an option --</option>
+            <option value="post-events">Create Events</option>
+            <option value="post-members">Add Members</option>
+            <option value="put-officers">Appoint Club Officers</option>
+            <option value="post-club">Create Club</option>
+            <option value="put-event">Process Event</option>
+            <option value="get-events">Search Events</option> <!-- Does a get -->
+            <option value="get-clubs">Search Clubs</option> <!-- Does a get -->
+            </select>
+    </div>
+    <div class="argument-1"> <!-- Create event -->
+        <input type="text" id="post-events-arg1" name="eventname" placeholder="Enter Event Name" required>
+        <input type="text" id="post-events-arg2" name="clubname" placeholder="Enter Club Name" required>
+        <input type="text" id="post-events-arg3" name="locationname" placeholder="Enter Location" required>
+        <input type="text" id="post-events-arg4" name="eventdate" placeholder="Enter Date" required>
+        <input type="text" id="post-events-arg5" name="eventstart" placeholder="Enter Start Date" required>
+        <input type="text" id="post-events-arg6" name="eventend" placeholder="Enter End Date" required>
+        <button type="button" class="submit-button">Submit</button>
+    </div>
+    <div class="argument-2">
+        
+    </div>
+    <div class="argument-3">
+        
+    </div>
+    <div class="argument-4">
+        
+    </div>
+    <div class="argument-5">
+        
+    </div>
+    <div class="argument-6">
+        
+    </div>
+    <div class="argument-7">
+        
+    </div>
+</body>
+</html>
