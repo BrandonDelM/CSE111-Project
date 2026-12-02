@@ -33,7 +33,25 @@ selectElement.addEventListener('change', (event) => {
     document.querySelector(`.argument-${i}`).style.display = 'block';
 });
 
-const button = document.querySelector(".submit-button");
-button.addEventListener("click", function() {
-  alert("Test!");
-});
+const buttons = document.querySelectorAll(".submit-button");
+for (button of buttons) {
+    button.addEventListener("click", function(event) {
+        const activePanel = event.target.closest('[class^="argument-"]');
+        const selectedValue = activePanel.className
+        if (selectedValue === 'argument-1') {
+            
+        } else if (selectedValue === 'argument-2') {
+
+        } else if (selectedValue === 'argument-3') {
+            
+        } else if (selectedValue === 'argument-4') {
+            
+        } else if (selectedValue === 'argument-5') {
+            
+        } else if (selectedValue === 'argument-6') {
+            
+        } else if (selectedValue === 'argument-7') {
+            
+        }
+    });
+}
