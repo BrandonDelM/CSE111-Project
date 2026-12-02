@@ -1,3 +1,8 @@
 .argument-1, .argument-2, .argument-3, .argument-4, .argument-5, .argument-6, .argument-7 {
-    visibility: hidden
+    display: none;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
 }

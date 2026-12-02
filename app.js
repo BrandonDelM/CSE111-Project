@@ -1,13 +1,13 @@
 const selectElement = document.getElementById('argument-select');
 
 function disable_visible() {
-    document.querySelector('.argument-1').style.visibility = 'hidden';
-    document.querySelector('.argument-2').style.visibility = 'hidden';
-    document.querySelector('.argument-3').style.visibility = 'hidden';
-    document.querySelector('.argument-4').style.visibility = 'hidden';
-    document.querySelector('.argument-5').style.visibility = 'hidden';
-    document.querySelector('.argument-6').style.visibility = 'hidden';
-    document.querySelector('.argument-7').style.visibility = 'hidden';
+    document.querySelector('.argument-1').style.display = 'none';
+    document.querySelector('.argument-2').style.display = 'none';
+    document.querySelector('.argument-3').style.display = 'none';
+    document.querySelector('.argument-4').style.display = 'none';
+    document.querySelector('.argument-5').style.display = 'none';
+    document.querySelector('.argument-6').style.display = 'none';
+    document.querySelector('.argument-7').style.display = 'none';
 }
 
 selectElement.addEventListener('change', (event) => {
@@ -21,7 +21,7 @@ selectElement.addEventListener('change', (event) => {
         i = 3
     } else if (selectedValue === 'post-club') {
         i = 4
-    } else if (selectedValue === 'put-event') {
+    } else if (selectedValue === 'get-event-info') {
         i = 5
     } else if (selectedValue === 'get-events') {
         i = 6
@@ -30,10 +30,10 @@ selectElement.addEventListener('change', (event) => {
     }
 
     disable_visible();
-    document.querySelector(`.argument-${i}`).style.visibility = 'visible';
+    document.querySelector(`.argument-${i}`).style.display = 'block';
 });
 
-const button = document.getElementById("submit-button");
+const button = document.querySelector(".submit-button");
 button.addEventListener("click", function() {
   alert("Test!");
 });

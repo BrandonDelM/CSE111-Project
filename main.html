@@ -12,44 +12,78 @@
         <h1>Club Event Organizer Data Management</h1>
     </div>
     <div>
-        <label for="argument-label">Select a database action:</label>
+        <label for="argument-select">Select a database action:</label>
             <select name="arguments" id="argument-select">
             <option value="" disabled selected>-- Select an option --</option>
             <option value="post-events">Create Events</option>
             <option value="post-members">Add Members</option>
             <option value="put-officers">Appoint Club Officers</option>
             <option value="post-club">Create Club</option>
-            <option value="put-event">Process Event</option>
+            <option value="get-event-info">Process Event</option> <!-- Does a get -->
             <option value="get-events">Search Events</option> <!-- Does a get -->
             <option value="get-clubs">Search Clubs</option> <!-- Does a get -->
             </select>
     </div>
     <div class="argument-1"> <!-- Create event -->
+        <label for="post-events-arg1">Enter Event Name:</label>
         <input type="text" id="post-events-arg1" name="eventname" placeholder="Enter Event Name" required>
+        <label for="post-events-arg2">Enter Club Name:</label>
         <input type="text" id="post-events-arg2" name="clubname" placeholder="Enter Club Name" required>
+        <label for="post-events-arg3">Enter Location:</label>
         <input type="text" id="post-events-arg3" name="locationname" placeholder="Enter Location" required>
+        <label for="post-events-arg4">Enter Date:</label>
         <input type="text" id="post-events-arg4" name="eventdate" placeholder="Enter Date" required>
+        <label for="post-events-arg5">Enter Start Date:</label>
         <input type="text" id="post-events-arg5" name="eventstart" placeholder="Enter Start Date" required>
+        <label for="post-events-arg6">Enter End Date:</label>
         <input type="text" id="post-events-arg6" name="eventend" placeholder="Enter End Date" required>
         <button type="button" class="submit-button">Submit</button>
     </div>
     <div class="argument-2">
-        
+        <label for="post-members-arg1">Enter Student ID:</label>
+        <input type="text" id="post-members-arg1" name="studentid" placeholder="Enter Student ID" required>
+        <label for="post-members-arg2">Enter Club Name:</label>
+        <input type="text" id="post-members-arg2" name="clubname" placeholder="Enter Club Name" required>
+        <button type="button" class="submit-button">Submit</button>
     </div>
     <div class="argument-3">
-        
+        <label for="put-officers-arg1">Enter Student ID:</label>
+        <input type="text" id="put-officers-arg1" name="studentid" placeholder="Enter Student ID" required>
+        <label for="put-officers-arg2">Enter Officer Position:</label>
+        <input type="text" id="put-officers-arg2" name="officerposition" placeholder="Enter Officer Position" required>
+        <label for="put-officers-arg2">Enter Club Name:</label>
+        <input type="text" id="put-officers-arg2" name="clubname" placeholder="Enter Club Name" required>
+        <button type="button" class="submit-button">Submit</button>
     </div>
     <div class="argument-4">
-        
+        <label for="post-club-arg1">Enter Club Name:</label>
+        <input type="text" id="post-club-arg1" name="clubname" placeholder="Enter Club Name" required>
+        <label for="post-club-arg2">Enter Club Category(s):</label>
+        <input type="text" id="post-club-arg2" name="clubcategory" placeholder="Enter Club Category(s)" required>
+        <label for="post-club-arg3">Enter Club Description:</label>
+        <input type="text" id="post-club-arg3" name="clubdescription" placeholder="Enter Club Description" required>
+        <button type="button" class="submit-button">Submit</button>
     </div>
     <div class="argument-5">
-        
+        <label for="get-event-info-arg1">Enter Event Name:</label>
+        <input type="text" id="get-event-info-arg1" name="eventname" placeholder="Enter Event Name" required>
+        <label for="get-event-info-arg2">Enter Club Name:</label>
+        <input type="text" id="get-event-info-arg2" name="clubname" placeholder="Enter Club Name" required>
+        <button type="button" class="submit-button">Submit</button>
     </div>
     <div class="argument-6">
-        
+        <label for="get-events-arg1">Enter Event Name:</label>
+        <input type="text" id="get-events-arg1" name="eventname" placeholder="Enter Event Name">
+        <label for="get-events-arg2">Enter Club Name:</label>
+        <input type="text" id="get-events-arg2" name="clubname" placeholder="Enter Club Name">
+        <button type="button" class="submit-button">Submit</button>
     </div>
     <div class="argument-7">
-        
+        <label for="get-clubs-arg1">Enter Club Name:</label>
+        <input type="text" id="get-clubs-arg1" name="eventname" placeholder="Enter Club Name">
+        <label for="get-clubs-arg2">Enter Club Category(s):</label>
+        <input type="text" id="get-clubs-arg2" name="clubname" placeholder="Enter Club Category(s)">
+        <button type="button" class="submit-button">Submit</button>
     </div>
 </body>
 </html>
