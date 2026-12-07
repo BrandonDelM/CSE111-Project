@@ -1,3 +1,4 @@
+import { createEvents, createClub, addMembers, addOfficer, processEvent, searchClubs, searchEvents } from "./api";
 const selectElement = document.getElementById('argument-select');
 
 function disable_visible() {
@@ -8,6 +9,11 @@ function disable_visible() {
     document.querySelector('.argument-5').style.display = 'none';
     document.querySelector('.argument-6').style.display = 'none';
     document.querySelector('.argument-7').style.display = 'none';
+}
+
+function populate_table(data, rows) {
+    const table = document.querySelector('data-table');
+    
 }
 
 selectElement.addEventListener('change', (event) => {
@@ -35,23 +41,57 @@ selectElement.addEventListener('change', (event) => {
 
 const buttons = document.querySelectorAll(".submit-button");
 for (button of buttons) {
-    button.addEventListener("click", function(event) {
+    button.addEventListener("click", async function(event) {
         const activePanel = event.target.closest('[class^="argument-"]');
         const selectedValue = activePanel.className
         if (selectedValue === 'argument-1') {
-            
+            const event_name = document.querySelector('#post-events-arg1').value
+            const club = document.querySelector('#post-events-arg2').value
+            const location = document.querySelector('#post-events-arg3').value
+            const date = document.querySelector('#post-events-arg4').value
+            const start = document.querySelector('#post-events-arg5').value
+            const end = document.querySelector('#post-events-arg6').value
+            if (event_name && club && location && date && start && end) {
+                const data = await createEvents(event_name, club, location, date, start, end)
+            }
         } else if (selectedValue === 'argument-2') {
-
+            const id = document.querySelector('#post-members-arg1').value
+            const club = document.querySelector('#post-members-arg2').value
+            if (id && club) {
+                const data = await addMembers(id, club)   
+            }
         } else if (selectedValue === 'argument-3') {
-            
+            const id = document.querySelector('#put-officers-arg1').value
+            const club = document.querySelector('#put-officers-arg2').value
+            const position = document.querySelector('#put-officers-arg3').value
+            if (id && club && position) {
+                const data = await addOfficer(id, club, position)
+            }
         } else if (selectedValue === 'argument-4') {
-            
+            const club = document.querySelector('#post-club-arg1').value
+            const category = document.querySelector('#post-club-arg2').value
+            const description = document.querySelector('#post-club-arg3').value
+            if (club && category && description) {
+                const data = await createClub(club, category, description)
+            }
         } else if (selectedValue === 'argument-5') {
-            
+            const event = document.querySelector('#get-event-info-arg1').value
+            const club = document.querySelector('#get-event-info-arg2').value
+            if (event && club) {
+                const data = await processEvent(event, club)
+            }
         } else if (selectedValue === 'argument-6') {
-            
+            const event = document.querySelector('#get-events-arg1').value
+            const club = document.querySelector('#get-events-arg2').value
+            if (event && club) {
+                const data = await searchEvents(event, club)
+            }
         } else if (selectedValue === 'argument-7') {
-            
+            const club = document.querySelector('#get-clubs-arg1').value
+            const categories = document.querySelector('#get-clubs-arg2').value
+            if (club && categories) {
+                const data = await searchEvents(club, categories)
+            }
         }
     });
 }

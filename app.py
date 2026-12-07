@@ -1,5 +1,6 @@
 from flask import Flask
 from database import *
+import json
 
 app = Flask(__name__)
 
@@ -7,7 +8,13 @@ app = Flask(__name__)
 #Fetched or changed from/to the database
 
 @app.route("/api/create/events")
-def create_events(event, club, location, date, start, end):
+def create_events(input):
+    event = input['event']
+    club = input['club']
+    location = input['location']
+    date = input['date']
+    start = input['start']
+    end = input['end']
     if event and club and location and date and start and end:
         data = post_event(event, club, location, date, start, end)
     else:
@@ -15,7 +22,9 @@ def create_events(event, club, location, date, start, end):
     return data
 
 @app.route("/api/add/members")
-def add_members(id, club):
+def add_members(input):
+    id = input['id']
+    club = input['club']
     if id and club:
         data = post_members(id, club)
     else:
@@ -23,7 +32,10 @@ def add_members(id, club):
     return data
 
 @app.route("/api/update/officers")
-def add_officer(id, position, club):
+def add_officer(input):
+    id = input['id']
+    position = input['position']
+    club = input['club']
     if id and position and club:
         data = put_officers(id, position, club)
     else:
@@ -31,7 +43,10 @@ def add_officer(id, position, club):
     return data
 
 @app.route("/api/create/club")
-def create_club(club, categories, description):
+def create_club(input):
+    categories = input['categories']
+    club = input['club']
+    description = input['description']
     if club and categories and description:
         data = post_club(club, categories, description)
     else:
@@ -39,15 +54,21 @@ def create_club(club, categories, description):
     return data
 
 @app.route("/api/process/events")
-def process_event(event, club):
+def process_event(input):
+    event = input['event']
+    club = input['club']
     if event and club:
         data = get_event_info(event, club)
     else:
         return "No", 400
-    return data
+    return {
+        
+    }
 
 @app.route("/api/search/events")
-def search_events(event, club):
+def search_events(input):
+    event = input['event']
+    club = input['club']
     if event and club:
         data = get_events(event, club)
     else:
@@ -55,7 +76,9 @@ def search_events(event, club):
     return data
 
 @app.route("/api/search/clubs")
-def search_clubs(club, categories):
+def search_clubs(input):
+    club = input['club']
+    categories = input['categories']
     if club and categories:
         data = get_clubs(club, categories)
     else:
