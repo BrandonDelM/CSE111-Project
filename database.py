@@ -1,9 +1,13 @@
+import os
 import sqlite3
 from sqlite3 import Connection
 
+# Always use the database file next to this script, even if the app started from a different folder
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "database.sqlite3")
+
 def post_event(event, club, location, date, start, end):
     try:
-        conn = sqlite3.connect("database.sqlite3")
+        conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute("""INSERT INTO Event 
                         (event_name, club_name, location, date, start_time, end_time)
@@ -20,7 +24,7 @@ def post_event(event, club, location, date, start, end):
 
 def post_members(id, club):
     try:
-        conn = sqlite3.connect("database.sqlite3")
+        conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute("""INSERT INTO memberOf 
                         (id, member_type, club_affiliation)
@@ -37,7 +41,7 @@ def post_members(id, club):
 
 def put_officers(id, position, club):
     try:
-        conn = sqlite3.connect("database.sqlite3")
+        conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute("""INSERT INTO memberOf 
                         (id, member_type, club_affiliation)
@@ -54,7 +58,7 @@ def put_officers(id, position, club):
 
 def post_club(club, categories, description):
     try:
-        conn = sqlite3.connect("database.sqlite3")
+        conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute("""INSERT INTO Club 
                         (club_name, club_type, club_desc)
@@ -71,7 +75,7 @@ def post_club(club, categories, description):
 
 def get_event_info(event, club):
     try:
-        conn = sqlite3.connect("database.sqlite3")
+        conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute("""SELECT event_name, club_name, location, date, start_time, end_time
                             FROM Event
@@ -80,6 +84,7 @@ def get_event_info(event, club):
                         """, (event,club))
         data = cursor.fetchall()
         conn.commit()
+        conn.close()
         return data, 200
     except Exception as e:
         print(f"Error while running: {e}")
@@ -87,7 +92,7 @@ def get_event_info(event, club):
 
 def get_events(event, club):
     try:
-        conn = sqlite3.connect("database.sqlite3")
+        conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute("""SELECT event_name, club_name, location, date, start_time, end_time
                         FROM Event
@@ -104,7 +109,7 @@ def get_events(event, club):
 
 def get_clubs(club, categories):
     try:
-        conn = sqlite3.connect("database.sqlite3")
+        conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         cursor.execute("""SELECT club_name, club_type, club_desc FROM Club
                             WHERE club_name = ?

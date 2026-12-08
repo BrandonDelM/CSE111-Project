@@ -1,4 +1,5 @@
-const link = 'http://127.0.0.1:5000'
+// Empty: requests go to the same server that served the page
+const link = ''                     
 
 export async function createEvents(event, club, location, date, start, end) {
   const response = await fetch(`${link}/api/create/events`, {
