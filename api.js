@@ -91,7 +91,7 @@ export async function searchEvents(event, club) {
 }
 
 export async function searchClubs(club, categories) {
-  const response = await fetch(`${link}/api/searc/clubs`, {
+  const response = await fetch(`${link}/api/search/clubs`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ club, categories })

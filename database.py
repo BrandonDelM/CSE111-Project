@@ -10,7 +10,7 @@ def post_event(event, club, location, date, start, end):
                         VALUES (?,?,?,?,?,?)""",
                         (event, club, location, date, start, end))
         conn.commit()
-        cursor.execute("select event_name, club_name, location, date, start, end from Event")
+        cursor.execute("select event_name, club_name, location, date, start_time, end_time from Event")
         data = cursor.fetchall()
         conn.close()
         return data, 200
@@ -23,13 +23,13 @@ def post_members(id, club):
         conn = sqlite3.connect("database.sqlite3")
         cursor = conn.cursor()
         cursor.execute("""INSERT INTO memberOf 
-                        (id, member, club_affiliation)
+                        (id, member_type, club_affiliation)
                         VALUES (?,?,?)""",
                         (id, 'Member', club))
         conn.commit()
-        conn.close()
         cursor.execute("select * from memberOf")
         data = cursor.fetchall()
+        conn.close()
         return data, 200
     except Exception as e:
         print(f"Error while running: {e}")
@@ -40,7 +40,7 @@ def put_officers(id, position, club):
         conn = sqlite3.connect("database.sqlite3")
         cursor = conn.cursor()
         cursor.execute("""INSERT INTO memberOf 
-                        (id, member, club_affiliation)
+                        (id, member_type, club_affiliation)
                         VALUES (?,?,?)""",
                         (id, position, club))
         conn.commit()
@@ -73,7 +73,7 @@ def get_event_info(event, club):
     try:
         conn = sqlite3.connect("database.sqlite3")
         cursor = conn.cursor()
-        cursor.execute("""SELECT event_name, club_name, location, date, start, end
+        cursor.execute("""SELECT event_name, club_name, location, date, start_time, end_time
                             FROM Event
                             WHERE event_name = ?
                             AND club_name = ?
@@ -89,11 +89,11 @@ def get_events(event, club):
     try:
         conn = sqlite3.connect("database.sqlite3")
         cursor = conn.cursor()
-        cursor.execute("""SELECT event_name, club_name, location, date, start, end
+        cursor.execute("""SELECT event_name, club_name, location, date, start_time, end_time
                         FROM Event
-                        WHERE event_name = ?
-                        AND club_name = ?
-                        """, (event,club))
+                        WHERE event_name like ?
+                        AND club_name like ?
+                        """, (f"{event}%",f"{club}%"))
         data = cursor.fetchall()
         conn.commit()
         conn.close()
