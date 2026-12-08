@@ -10,8 +10,10 @@ def post_event(event, club, location, date, start, end):
                         VALUES (?,?,?,?,?,?)""",
                         (event, club, location, date, start, end))
         conn.commit()
+        cursor.execute("select event_name, club_name, location, date, start, end from Event")
+        data = cursor.fetchall()
         conn.close()
-        return "Worked", 200
+        return data, 200
     except Exception as e:
         print(f"Error while running: {e}")
         return f"Error: {e}", 400
@@ -26,7 +28,9 @@ def post_members(id, club):
                         (id, 'Member', club))
         conn.commit()
         conn.close()
-        return "Worked", 200
+        cursor.execute("select * from memberOf")
+        data = cursor.fetchall()
+        return data, 200
     except Exception as e:
         print(f"Error while running: {e}")
         return f"Error: {e}", 400
@@ -40,8 +44,10 @@ def put_officers(id, position, club):
                         VALUES (?,?,?)""",
                         (id, position, club))
         conn.commit()
+        cursor.execute("select * from memberOf")
+        data = cursor.fetchall()
         conn.close()
-        return "Worked", 200
+        return data, 200
     except Exception as e:
         print(f"Error while running: {e}")
         return f"Error: {e}", 400
@@ -55,8 +61,10 @@ def post_club(club, categories, description):
                         VALUES (?,?,?)""",
                         (club, categories, description))
         conn.commit()
+        cursor.execute("select club_name, club_type, club_desc from club")
+        data = cursor.fetchall()
         conn.close()
-        return "Worked", 200
+        return data, 200
     except Exception as e:
         print(f"Error while running: {e}")
         return f"Error: {e}", 400
@@ -65,13 +73,14 @@ def get_event_info(event, club):
     try:
         conn = sqlite3.connect("database.sqlite3")
         cursor = conn.cursor()
-        cursor.execute("""SELECT * FROM Event
+        cursor.execute("""SELECT event_name, club_name, location, date, start, end
+                            FROM Event
                             WHERE event_name = ?
                             AND club_name = ?
                         """, (event,club))
         data = cursor.fetchall()
         conn.commit()
-        return data
+        return data, 200
     except Exception as e:
         print(f"Error while running: {e}")
         return f"Error: {e}", 400
@@ -80,14 +89,15 @@ def get_events(event, club):
     try:
         conn = sqlite3.connect("database.sqlite3")
         cursor = conn.cursor()
-        cursor.execute("""SELECT * FROM Event
-                            WHERE event_name = ?
-                            AND club_name = ?
+        cursor.execute("""SELECT event_name, club_name, location, date, start, end
+                        FROM Event
+                        WHERE event_name = ?
+                        AND club_name = ?
                         """, (event,club))
         data = cursor.fetchall()
         conn.commit()
         conn.close()
-        return data
+        return data, 200
     except Exception as e:
         print(f"Error while running: {e}")
         return f"Error: {e}", 400
@@ -96,14 +106,14 @@ def get_clubs(club, categories):
     try:
         conn = sqlite3.connect("database.sqlite3")
         cursor = conn.cursor()
-        cursor.execute("""SELECT * FROM Club
+        cursor.execute("""SELECT club_name, club_type, club_desc FROM Club
                             WHERE club_name = ?
                             AND club_type = ?
                         """, (club, categories))
         data = cursor.fetchall()
         conn.commit()
         conn.close()
-        return data
+        return data, 200
     except Exception as e:
         print(f"Error while running: {e}")
         return f"Error: {e}", 400
