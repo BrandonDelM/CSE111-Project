@@ -105,3 +105,14 @@ export async function searchClubs(club, categories) {
   const data = await response.json();
   return data
 }
+
+export async function getCategories() {
+  const response = await fetch(`${link}/api/categories`);
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
+
+  const data = await response.json();
+  return data
+}

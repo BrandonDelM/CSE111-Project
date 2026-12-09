@@ -1,4 +1,4 @@
-import { createEvents, createClub, addMembers, addOfficer, processEvent, searchClubs, searchEvents } from "./api.js";
+import { createEvents, createClub, addMembers, addOfficer, processEvent, searchClubs, searchEvents, getCategories } from "./api.js";
 const selectElement = document.getElementById('argument-select');
 
 function disable_visible() {
@@ -44,6 +44,26 @@ function populate_table(data) {
     container.appendChild(table);
 }
 
+// Build one checkbox per club category for the Search Clubs form
+async function load_categories() {
+    const container = document.querySelector('#get-clubs-categories');
+    try {
+        const categories = await getCategories();
+        for (const category of categories) {
+            const label = document.createElement('label');
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.value = category;
+            label.appendChild(checkbox);
+            label.appendChild(document.createTextNode(category));
+            container.appendChild(label);
+        }
+    } catch (err) {
+        container.textContent = 'Could not load categories: ' + err.message;
+    }
+}
+load_categories();
+
 selectElement.addEventListener('change', (event) => {
     const selectedValue = event.target.value;
     let i = 0;
@@ -64,6 +84,9 @@ selectElement.addEventListener('change', (event) => {
     }
 
     disable_visible();
+    document.querySelector('.data-table').replaceChildren();
+    document.querySelectorAll('input[type="text"]').forEach((box) => box.value = '');
+    document.querySelectorAll('input[type="checkbox"]').forEach((box) => box.checked = false);
     document.querySelector(`.argument-${i}`).style.display = 'block';
 });
 
@@ -123,8 +146,11 @@ for (const button of buttons) {
                 }
             } else if (selectedValue === 'argument-7') {
                 const club = document.querySelector('#get-clubs-arg1').value
-                const categories = document.querySelector('#get-clubs-arg2').value
-                if (club && categories) {
+                const categories = Array.from(
+                    document.querySelectorAll('#get-clubs-categories input:checked'),
+                    (checkbox) => checkbox.value
+                )
+                if (club || categories.length > 0) {
                     const data = await searchClubs(club, categories)
                     populate_table(data)
                 }

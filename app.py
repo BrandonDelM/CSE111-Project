@@ -147,9 +147,12 @@ def search_events():
 @app.route("/api/search/clubs", methods=["POST"])
 def search_clubs():
     input = request.get_json()
-    club = input.get("club")
-    categories = input.get("categories")
-    if not (club and categories):
+    club = input.get("club") or ""
+    categories = input.get("categories") or []
+    if not isinstance(categories, list):
+        return "Categories must be a list", 400
+    # At least a name or one category is needed
+    if not (club or categories):
         return "Incomplete input", 400
     data = get_clubs(club, categories)
     if data[1] == 400:
@@ -159,6 +162,14 @@ def search_clubs():
         "club_type": row[1],
         "club_desc": row[2]
     } for row in data[0]]
+
+
+@app.route("/api/categories", methods=["GET"])
+def list_categories():
+    data = get_categories()
+    if data[1] == 400:
+        return "Error during query", 400
+    return data[0]
 
 
 if __name__ == "__main__":
