@@ -4,16 +4,28 @@ from database import *
 app = Flask(__name__)
 
 
-@app.after_request
-def add_cors_headers(response):
-    response.headers["Access-Control-Allow-Origin"] = "http://localhost:8000"
-    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
-    response.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
-    return response
+import os
+from flask import Flask, request, send_from_directory
+from database import *
 
-# This will connect the frontend to the backend so data can be
-# fetched or changed from/to the database
+# Folder this file is in, so the app works no matter where it is started from
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+app = Flask(__name__)
+
+
+# Flask serves the web page itself, so the page and the API share one
+# address (http://127.0.0.1:5000) and no CORS setup is needed
+@app.route("/")
+def index():
+    return send_from_directory(BASE_DIR, "main.html")
+
+
+@app.route("/<filename>")
+def frontend_files(filename):
+    if filename not in ("app.js", "api.js", "main.css"):
+        return "Not found", 404
+    return send_from_directory(BASE_DIR, filename)
 
 @app.route("/api/create/events", methods=["POST"])
 def create_events():
@@ -147,3 +159,10 @@ def search_clubs():
         "club_type": row[1],
         "club_desc": row[2]
     } for row in data[0]]
+
+
+if __name__ == "__main__":
+    print("Open http://127.0.0.1:5000 in your browser")
+    app.run(port=5000)
+
+    
