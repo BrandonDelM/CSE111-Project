@@ -76,11 +76,11 @@ export async function processEvent(event, club) {
   return data
 }
 
-export async function searchEvents(event, club) {
+export async function searchEvents(event, club, date) {
   const response = await fetch(`${link}/api/search/events`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ event, club })
+    body: JSON.stringify({ event, club, date })
   });
 
   if (!response.ok) {
@@ -97,6 +97,17 @@ export async function searchClubs(club, categories) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ club, categories })
   });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
+
+  const data = await response.json();
+  return data
+}
+
+export async function getCategories() {
+  const response = await fetch(`${link}/api/categories`);
 
   if (!response.ok) {
     throw new Error(`HTTP error: ${response.status}`);

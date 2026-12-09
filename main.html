@@ -31,7 +31,7 @@
         <input type="text" id="post-events-arg2" name="clubname" placeholder="Enter Club Name" required>
         <label for="post-events-arg3">Enter Location:</label>
         <input type="text" id="post-events-arg3" name="locationname" placeholder="Enter Location" required>
-        <label for="post-events-arg4">Enter Date:</label>
+        <label for="post-events-arg4">Enter Date (db range):</label>
         <input type="text" id="post-events-arg4" name="eventdate" placeholder="Enter Date" required>
         <label for="post-events-arg5">Enter Start Date:</label>
         <input type="text" id="post-events-arg5" name="eventstart" placeholder="Enter Start Date" required>
@@ -76,13 +76,16 @@
         <input type="text" id="get-events-arg1" name="eventname" placeholder="Enter Event Name">
         <label for="get-events-arg2">Enter Club Name:</label>
         <input type="text" id="get-events-arg2" name="clubname" placeholder="Enter Club Name">
+        <label for="get-events-arg3">Date:</label>
+        <input type="date" id="get-events-arg3" name="eventdate" min="2026-10-05" max="2027-03-13">
+        <small>Simulated range: 10/5/26 – 3/13/27</small>
         <button type="button" class="submit-button">Submit</button>
     </div>
     <div class="argument-7">
         <label for="get-clubs-arg1">Enter Club Name:</label>
         <input type="text" id="get-clubs-arg1" name="eventname" placeholder="Enter Club Name">
-        <label for="get-clubs-arg2">Enter Club Category(s):</label>
-        <input type="text" id="get-clubs-arg2" name="clubname" placeholder="Enter Club Category(s)">
+        <p>Club Category(s):</p>
+        <div id="get-clubs-categories" class="category-list"></div>
         <button type="button" class="submit-button">Submit</button>
     </div>
 
