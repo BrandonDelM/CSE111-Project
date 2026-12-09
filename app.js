@@ -11,7 +11,10 @@ function disable_visible() {
     document.querySelector('.argument-7').style.display = 'none';
 }
 
-function populate_table(data) {
+// Column order for every event table
+const EVENT_COLUMNS = ['event_name', 'club_name', 'date', 'start', 'end', 'location'];
+
+function populate_table(data, columnOrder) {
     const container = document.querySelector('.data-table');
     container.replaceChildren();
 
@@ -22,7 +25,7 @@ function populate_table(data) {
 
     const table = document.createElement('table');
     const headerRow = document.createElement('tr');
-    const columns = Object.keys(data[0]);
+    const columns = columnOrder ?? Object.keys(data[0]);
 
     for (const column of columns) {
         const header = document.createElement('th');
@@ -85,8 +88,11 @@ selectElement.addEventListener('change', (event) => {
 
     disable_visible();
     document.querySelector('.data-table').replaceChildren();
+    //clears checkboxes
     document.querySelectorAll('input[type="text"]').forEach((box) => box.value = '');
     document.querySelectorAll('input[type="checkbox"]').forEach((box) => box.checked = false);
+    //clears date
+    document.querySelectorAll('input[type="date"]').forEach((box) => box.value = '');
     document.querySelector(`.argument-${i}`).style.display = 'block';
 });
 
@@ -105,7 +111,7 @@ for (const button of buttons) {
                 const end = document.querySelector('#post-events-arg6').value
                 if (event_name && club && location && date && start && end) {
                     const data = await createEvents(event_name, club, location, date, start, end)
-                    populate_table(data)
+                    populate_table(data, EVENT_COLUMNS)
                 }
             } else if (selectedValue === 'argument-2') {
                 const id = document.querySelector('#post-members-arg1').value
@@ -135,14 +141,15 @@ for (const button of buttons) {
                 const club = document.querySelector('#get-event-info-arg2').value
                 if (event && club) {
                     const data = await processEvent(event, club)
-                    populate_table(data)
+                    populate_table(data,EVENT_COLUMNS)
                 }
             } else if (selectedValue === 'argument-6') {
                 const event = document.querySelector('#get-events-arg1').value
                 const club = document.querySelector('#get-events-arg2').value
-                if (event && club) {
-                    const data = await searchEvents(event, club)
-                    populate_table(data)
+                const date = document.querySelector('#get-events-arg3').value
+                if (event || club || date) {
+                    const data = await searchEvents(event, club, date)
+                    populate_table(data,EVENT_COLUMNS)
                 }
             } else if (selectedValue === 'argument-7') {
                 const club = document.querySelector('#get-clubs-arg1').value

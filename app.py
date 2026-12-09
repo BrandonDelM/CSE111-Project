@@ -127,11 +127,13 @@ def process_event():
 @app.route("/api/search/events", methods=["POST"])
 def search_events():
     input = request.get_json()
-    event = input.get("event")
-    club = input.get("club")
-    if not (event and club):
+    event = input.get("event") or ""
+    club = input.get("club") or ""
+    date = input.get("date") or ""
+    # At least one search field is needed
+    if not (event or club or date):
         return "Incomplete input", 400
-    data = get_events(event, club)
+    data = get_events(event, club, date)
     if data[1] == 400:
         return "Error during query", 400
     return [{

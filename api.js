@@ -76,11 +76,11 @@ export async function processEvent(event, club) {
   return data
 }
 
-export async function searchEvents(event, club) {
+export async function searchEvents(event, club, date) {
   const response = await fetch(`${link}/api/search/events`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ event, club })
+    body: JSON.stringify({ event, club, date })
   });
 
   if (!response.ok) {

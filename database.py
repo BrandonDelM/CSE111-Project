@@ -90,17 +90,23 @@ def get_event_info(event, club):
         print(f"Error while running: {e}")
         return f"Error: {e}", 400
 
-def get_events(event, club):
+def get_events(event, club, date):
+    # event, club: text to look for anywhere in the name
+    # date: "YYYY-MM-DD" to show only that day
     try:
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
-        cursor.execute("""SELECT event_name, club_name, location, date, start_time, end_time
-                        FROM Event
-                        WHERE event_name like ?
-                        AND club_name like ?
-                        """, (f"{event}%",f"{club}%"))
+        query = """SELECT event_name, club_name, location, date, start_time, end_time
+                    FROM Event
+                    WHERE event_name LIKE ?
+                    AND club_name LIKE ?"""
+        params = [f"%{event}%", f"%{club}%"]
+        if date:
+            query += " AND date = ?"
+            params.append(date)
+        query += " ORDER BY date, start_time"
+        cursor.execute(query, params)
         data = cursor.fetchall()
-        conn.commit()
         conn.close()
         return data, 200
     except Exception as e:

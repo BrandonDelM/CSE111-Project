@@ -34,3 +34,8 @@ th, td {
     gap: 6px;
     margin-bottom: 0;
 }
+
+.submit-button {
+    display: block;
+    margin-top: 8px;
+}
